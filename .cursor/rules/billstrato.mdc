@@ -1,0 +1,16 @@
+---
+description: Billing with Billstrato (subscriptions, paywall, checkout, in-app purchases, entitlements, credits, webhooks)
+globs: ["**/*billing*", "**/*paywall*", "**/*checkout*", "**/*subscription*", "**/*webhook*", "**/*entitlement*"]
+alwaysApply: false
+---
+
+This project bills through Billstrato (https://billstrato.com): one API and one signed webhook for Stripe, PayPal, Mollie, Klarna, the App Store and Google Play.
+
+- Read https://billstrato.com/llms.txt and https://billstrato.com/docs/agents.md before changing billing code.
+- Look up events, states, error codes and provider limits in https://billstrato.com/atlas.json; routes and fields in https://billstrato.com/openapi.json.
+- Use the official SDK (`@billstrato/sdk`, `billstrato-go`, `billstrato` for Python, `billstrato_flutter`) or the MCP server (`npx -y @billstrato/mcp`).
+- Gate features on entitlements, never on product ids. Customers are identified by our own user id (`app_user_id`).
+- Secret keys only on the server from `BILLSTRATO_SECRET_KEY`; apps use the publishable key plus a customer token.
+- Verify `Billstrato-Signature` on webhooks and dedupe by event id.
+- Idempotency-Key on writes; retry only 409 request_in_progress, 429 and 5xx.
+- Sandbox only unless the human says otherwise. Test with `POST /events/simulate`.
