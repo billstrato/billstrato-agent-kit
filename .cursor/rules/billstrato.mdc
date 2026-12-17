@@ -10,6 +10,7 @@ This project bills through Billstrato (https://billstrato.com): one API and one 
 - Look up events, states, error codes and provider limits in https://billstrato.com/atlas.json; routes and fields in https://billstrato.com/openapi.json.
 - Use the official SDK (`@billstrato/sdk`, `billstrato-go`, `billstrato` for Python, `billstrato_flutter`) or the MCP server (`npx -y @billstrato/mcp`).
 - Gate features on entitlements, never on product ids. Customers are identified by our own user id (`app_user_id`).
+- A product only some customers may buy (a credit top-up for Pro) has `requires_entitlement`: the checkout answers 409 `entitlement_required_to_buy`; show the subscription instead.
 - Secret keys only on the server from `BILLSTRATO_SECRET_KEY`; apps use the publishable key plus a customer token.
 - Verify `Billstrato-Signature` on webhooks and dedupe by event id.
 - Idempotency-Key on writes; retry only 409 request_in_progress, 429 and 5xx.

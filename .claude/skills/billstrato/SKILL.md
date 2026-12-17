@@ -16,7 +16,7 @@ Billstrato is one billing layer for Stripe, PayPal, Mollie, Klarna, the App Stor
 
 ## Workflow
 
-1. **Model**: entitlements (what customers may use), products with prices (what is sold), one default offering (what the paywall shows). Put it in a script that runs on every deploy (catalog writes are declarative) or create it with the MCP tools.
+1. **Model**: entitlements (what customers may use), products with prices (what is sold), one default offering (what the paywall shows). Put it in a script that runs on every deploy (catalog writes are declarative) or create it with the MCP tools. Products only some customers may buy (credit top-ups for Pro) get `requires_entitlement: "pro"`; the checkout refuses everyone else with 409 `entitlement_required_to_buy`, and store apps hide the product themselves. When a plan refills the balance customers also top up, `credit_policy: "reset_plan"` keeps the bought credits, `"reset"` clears them too: ask the human which one.
 2. **Identify**: the app's own user id is `app_user_id`. Anonymous visitors get anonymous customers, merged on sign-up with `POST /customers/alias`.
 3. **Gate**: read entitlements (`GET /customers/info` on the server, `/client/customer` or the client SDK in apps). Never compare product ids.
 4. **Sell**: web with `POST /checkout/create` (provider-hosted page). iOS and Android through StoreKit 2 and Play Billing, then send the transaction to Billstrato. No web checkout inside iOS apps.
